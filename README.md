@@ -1,12 +1,14 @@
-# jailbreakit
+<h1 align="center">jailbreakit</h1>
 
-[![ci](https://github.com/Waariss/jailbreakit/actions/workflows/ci.yml/badge.svg)](https://github.com/Waariss/jailbreakit/actions/workflows/ci.yml)
-[![release](https://github.com/Waariss/jailbreakit/actions/workflows/release.yml/badge.svg)](https://github.com/Waariss/jailbreakit/actions/workflows/release.yml)
-[![version](https://img.shields.io/github/v/release/Waariss/jailbreakit?label=version)](https://github.com/Waariss/jailbreakit/releases)
+<p align="center">
+  <a href="https://github.com/Waariss/jailbreakit/actions/workflows/ci.yml"><img src="https://github.com/Waariss/jailbreakit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Waariss/jailbreakit/actions/workflows/release.yml"><img src="https://github.com/Waariss/jailbreakit/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <a href="https://github.com/Waariss/jailbreakit/releases"><img src="https://img.shields.io/github/v/release/Waariss/jailbreakit?label=version" alt="Version"></a>
+</p>
 
-<div align="center">
+<p align="center">
   <img src="media/jailbreakit.png" width="45%" alt="jailbreakit logo">
-</div>
+</p>
 
 `jailbreakit` is an iOS Pentest Lab Setup Helper for authorized iOS security testing and research only.
 
@@ -42,7 +44,7 @@ iOS pentest lab setup is repetitive and easy to get wrong:
 jailbreakit
 ```
 
-## Platform Support
+## Platform support
 
 Current target platforms:
 
@@ -53,7 +55,7 @@ Windows is not supported yet. The project is currently iPhone-first; iPad, iPod,
 
 ## Install
 
-### Homebrew (Recommended for macOS)
+### Homebrew (recommended for macOS)
 
 The `Waariss/homebrew-tap` repository is published and the Formula is available:
 
@@ -97,7 +99,7 @@ Use a custom install directory:
 curl -fsSL https://raw.githubusercontent.com/Waariss/jailbreakit/main/install.sh | INSTALL_DIR="$HOME/.local/bin" sh
 ```
 
-### GitHub Release binary
+### GitHub release binary
 
 Release assets include macOS and Linux binaries for amd64 and arm64 plus `SHA256SUMS`. Download the matching binary from the [Releases page](https://github.com/Waariss/jailbreakit/releases), then verify it:
 
@@ -121,7 +123,7 @@ Run it:
 ./jailbreakit
 ```
 
-### macOS Release Binary
+### macOS release binary
 
 Release binaries are not notarized yet. If macOS Gatekeeper blocks a downloaded binary with a message like "Apple could not verify ... is free of malware", remove the quarantine attribute and make it executable:
 
@@ -223,7 +225,7 @@ gofmt -w cmd internal
 
 GitHub Actions runs formatting, tests, vet, and installation smoke checks on pushes and pull requests. The tag-driven release workflow builds macOS and Linux binaries only when a maintainer pushes a `v*` tag. See [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), [docs/HOMEBREW.md](docs/HOMEBREW.md), and [docs/RELEASING.md](docs/RELEASING.md).
 
-## MASTG-Style Use Cases
+## MASTG-style use cases
 
 `jailbreakit` supports authorized iOS lab workflows aligned with mobile application security testing preparation:
 
@@ -239,7 +241,7 @@ GitHub Actions runs formatting, tests, vet, and installation smoke checks on pus
 
 For a jailbroken device, `frida-check --device` runs the read-only `frida-ps -U` check with a short timeout. It does not install `frida-server`. `burp-ca verify` validates a local certificate and mobileconfig profile; it cannot prove that iOS installed the profile or enabled Full Trust. `install --inspect` reads IPA metadata and exits without modifying or installing the archive.
 
-## Lab Readiness
+## Lab readiness
 
 Run a practical readiness check for an authorized iOS dynamic analysis lab:
 
@@ -279,7 +281,7 @@ The evidence report includes host OS/architecture, available host dependencies, 
 Generated for authorized iOS security testing only.
 ```
 
-## Burp CA Profile
+## Burp CA profile
 
 `jailbreakit` can generate a configuration profile from a local Burp CA certificate and optionally install that profile with `ideviceprofile`, `pymobiledevice3`, or macOS `cfgutil`:
 
@@ -306,7 +308,7 @@ python3 -m pip install pymobiledevice3
 
 On macOS, Apple Configurator also provides `cfgutil`. Some Linux distributions may package `ideviceprofile`, but availability varies.
 
-## What It Does
+## What it does
 
 Guided mode:
 
@@ -338,7 +340,7 @@ https://github.com/opa334/Dopamine/releases/download/2.5b3/Dopamine.ipa
 
 Routes outside the currently automated runners are still shown as recommendations when compatibility data is available. For example, iOS 12/13/14 may show tools such as Chimera, unc0ver, checkra1n, Odyssey, or Taurine as `recommend-only`. Those routes require the upstream tool or guide until runner automation is implemented.
 
-## Dopamine Sideloading
+## Dopamine sideloading
 
 `jailbreakit` is CLI-first. If no signer is available, guided mode can download the `plumesign` CLI, mark it executable, and continue.
 
@@ -394,7 +396,7 @@ Settings > General > VPN & Device Management
 
 Then open Dopamine and tap Jailbreak.
 
-## Install IPA on a Jailbroken iPhone
+## Install IPA on a jailbroken iPhone
 
 For an already-jailbroken iPhone, `jailbreakit` can copy and install a local `.ipa` without Apple ID signing. The default path uses USB via `iproxy`, then `scp` and `ssh` into the device:
 
@@ -460,7 +462,7 @@ Linux Debian/Ubuntu:
 sudo apt install -y openssh-client libusbmuxd-tools ideviceinstaller
 ```
 
-## palera1n Notes
+## palera1n notes
 
 Rootless flow:
 
@@ -492,7 +494,7 @@ Guided mode handles this flow and tells the user when the second step is needed.
 - No device identifiers are uploaded by default
 - Downloads are performed only from configured upstream project URLs
 
-## Security & Third-Party Notices
+## Security & third-party notices
 
 This repository does not bundle third-party jailbreak binaries by default. It only references upstream tools, local installations, and upstream release downloads.
 
