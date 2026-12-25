@@ -1,0 +1,43 @@
+name: Bug report
+description: Report unexpected CLI behavior with a minimal example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Remove credentials, device identifiers, private paths, and client data. For sensitive issues, follow the [security policy](https://github.com/Waariss/jailbreakit/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: jailbreakit version
+      description: Paste the output of `jailbreakit version` or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host OS, version, and architecture
+      placeholder: macOS 15.5 arm64
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone model and iOS version
+      description: Omit serial numbers and UDIDs.
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the install method and a minimal example with sensitive values removed.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what you expected and what happened. Include only relevant, redacted output.
+    validations:
+      required: true
