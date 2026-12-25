@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use jailbreakit in your research, please cite this software and include the version you used."
+type: software
+title: "jailbreakit"
+authors:
+  - family-names: Damkham
+    given-names: Waris
+repository-code: "https://github.com/Waariss/jailbreakit"
+license: MIT

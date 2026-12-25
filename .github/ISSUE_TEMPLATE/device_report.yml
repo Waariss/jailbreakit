@@ -1,0 +1,54 @@
+name: Device report
+description: Share a specific readiness check from an authorized iPhone lab.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Remove credentials, device identifiers, private paths, and client data. For sensitive issues, follow the [security policy](https://github.com/Waariss/jailbreakit/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: jailbreakit version
+      description: Paste the output of `jailbreakit version` or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host OS, version, and architecture
+      placeholder: macOS 15.5 arm64
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone model and iOS version
+      description: Omit serial numbers and UDIDs.
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check performed
+      placeholder: jailbreakit lab-check
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Observed result
+      options:
+        - Passed
+        - Failed
+        - Partial
+        - Skipped
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted observations
+      description: Include the relevant output lines and identify any skipped checks.
+    validations:
+      required: true
